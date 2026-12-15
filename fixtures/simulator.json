@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "limits": { "kitchen": 40, "patio": 85 },
+  "cases": [
+    {
+      "id": "cap",
+      "mode": "simulate",
+      "before": {
+        "kitchen": { "source": "local-1", "level": 35, "mute": false },
+        "patio": { "source": null, "level": 30, "mute": false },
+        "playing": true,
+        "link": "online",
+        "owner": "agent-a",
+        "epoch": 7
+      },
+      "events": ["level kitchen 50"]
+    },
+    {
+      "id": "observe",
+      "mode": "shadow",
+      "before": {
+        "kitchen": { "source": "local-1", "level": 35, "mute": false },
+        "patio": { "source": null, "level": 30, "mute": false },
+        "playing": true,
+        "link": "online",
+        "owner": "agent-a",
+        "epoch": 7
+      },
+      "events": ["level kitchen 50"]
+    }
+  ]
+}

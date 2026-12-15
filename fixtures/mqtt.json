@@ -1,0 +1,13 @@
+{
+  "post": {
+    "revision": "r1",
+    "action": "home-assistant",
+    "topic": "auvallo/lab/kitchen/level/set",
+    "payload": "50.0"
+  },
+  "messages": [
+    { "topic": "auvallo/lab/kitchen/level/state", "payload": "40", "retain": true },
+    { "topic": "auvallo/lab/kitchen/playback/state", "payload": "PLAY", "retain": true },
+    { "topic": "auvallo/lab/kitchen/availability", "payload": "online", "retain": true }
+  ]
+}

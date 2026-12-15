@@ -1,0 +1,103 @@
+{
+  "path": "/api/v1/sites/lab",
+  "read": {
+    "site": "lab",
+    "revision": "r1",
+    "canControl": true,
+    "limits": {
+      "kitchen": 40,
+      "patio": 85
+    },
+    "snapshot": {
+      "kitchen": {
+        "source": "local-1",
+        "level": 35,
+        "mute": false
+      },
+      "patio": {
+        "source": null,
+        "level": 30,
+        "mute": false
+      },
+      "playing": true,
+      "link": "online",
+      "owner": "agent-a",
+      "epoch": 7
+    },
+    "shadow": false
+  },
+  "post": {
+    "revision": "r1",
+    "room": "kitchen",
+    "action": "level",
+    "value": 50
+  },
+  "applied": {
+    "status": 200,
+    "body": {
+      "site": "lab",
+      "revision": "r2",
+      "canControl": true,
+      "limits": {
+        "kitchen": 40,
+        "patio": 85
+      },
+      "snapshot": {
+        "kitchen": {
+          "source": "local-1",
+          "level": 40,
+          "mute": false
+        },
+        "patio": {
+          "source": null,
+          "level": 30,
+          "mute": false
+        },
+        "playing": true,
+        "link": "online",
+        "owner": "agent-a",
+        "epoch": 7
+      },
+      "shadow": false,
+      "outcome": "applied",
+      "writes": [
+        [
+          "kitchen",
+          "level",
+          40
+        ]
+      ]
+    }
+  },
+  "retry": {
+    "status": 409,
+    "body": {
+      "site": "lab",
+      "revision": "r2",
+      "canControl": true,
+      "limits": {
+        "kitchen": 40,
+        "patio": 85
+      },
+      "snapshot": {
+        "kitchen": {
+          "source": "local-1",
+          "level": 40,
+          "mute": false
+        },
+        "patio": {
+          "source": null,
+          "level": 30,
+          "mute": false
+        },
+        "playing": true,
+        "link": "online",
+        "owner": "agent-a",
+        "epoch": 7
+      },
+      "shadow": false,
+      "outcome": "stale",
+      "writes": []
+    }
+  }
+}
