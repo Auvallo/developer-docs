@@ -99,5 +99,34 @@
       "outcome": "stale",
       "writes": []
     }
+  },
+  "noWrites": {
+    "applied": {
+      "read": { "revision": "r2", "shadow": false, "snapshot": { "link": "online", "kitchen": { "level": 40 } } },
+      "post": { "revision": "r2", "room": "kitchen", "action": "level", "value": 40 },
+      "response": {
+        "status": 200,
+        "body": { "revision": "r3", "outcome": "applied", "writes": [], "snapshot": { "kitchen": { "level": 40 } } }
+      },
+      "retry": { "status": 409, "body": { "revision": "r3", "outcome": "stale", "writes": [] } }
+    },
+    "observed": {
+      "read": { "revision": "shadow-a", "shadow": true, "snapshot": { "link": "online", "kitchen": { "level": 35 } } },
+      "post": { "revision": "shadow-a", "room": "kitchen", "action": "level", "value": 40 },
+      "response": {
+        "status": 200,
+        "body": { "revision": "shadow-b", "outcome": "observed", "writes": [], "snapshot": { "kitchen": { "level": 35 } } }
+      },
+      "retry": { "status": 409, "body": { "revision": "shadow-b", "outcome": "stale", "writes": [] } }
+    },
+    "blocked": {
+      "read": { "revision": "offline-a", "shadow": false, "snapshot": { "link": "offline", "kitchen": { "level": 35 } } },
+      "post": { "revision": "offline-a", "room": "kitchen", "action": "level", "value": 40 },
+      "response": {
+        "status": 200,
+        "body": { "revision": "offline-b", "outcome": "blocked", "writes": [], "snapshot": { "kitchen": { "level": 35 } } }
+      },
+      "retry": { "status": 409, "body": { "revision": "offline-b", "outcome": "stale", "writes": [] } }
+    }
   }
 }
