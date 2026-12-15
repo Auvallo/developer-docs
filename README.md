@@ -1,6 +1,6 @@
 # Auvallo developer docs
 
-Local candidate for review. The examples use synthetic Rooms and a simulated Source. The `community-edition` candidate includes only the offline simulator. The HTTP and MQTT sections describe an integration target. These examples need no running service, broker or audio equipment.
+Follow a Room control request through HTTP and MQTT using synthetic data. Run the examples without a service, broker or audio equipment. The Community Edition simulator is in private evaluation. Its example inputs are included here.
 
 ## Follow one Room change
 
@@ -15,9 +15,8 @@ Run `node --test` here with Node.js 24. This checks agreement between the fixtur
 
 | Repository | Use |
 | --- | --- |
-| `community-edition` | Run the two-Room simulator |
-| `sdk-js` | Supply a transport for Site reads and Room commands |
-| `home-assistant-mqtt` | Map Room commands, discovery and state to MQTT messages |
+| [JavaScript SDK](https://github.com/Auvallo/sdk-js) | Supply a transport for Site reads and Room commands |
+| [Home Assistant MQTT](https://github.com/Auvallo/home-assistant-mqtt) | Map Room commands, discovery and state to MQTT messages |
 
 ## Reusing the documentation
 
