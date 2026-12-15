@@ -12,7 +12,7 @@ Always identify a Room by both Site and Room key. For example, `lab/kitchen` and
 | `POST /api/v1/sites/{site}` | Submit one command as `Content-Type: application/json`. Read the returned Site, `outcome` and ordered `writes`. |
 | `GET /api/v1/sites/{site}/messages` | Read discovery and state as an array of `{topic, payload, retain}` objects. |
 
-Use the [HTTP exchange](fixtures/http.json) as a worked example. It shows selected response fields, abbreviated revisions and a complete POST body. Read the Site first. If `canControl` is false, keep controls read-only. Copy the opaque Site revision into the command. Use the returned revision for the next change, even if there were no writes.
+Read the Site first. If `canControl` is false, keep controls read-only. Copy the Site's `revision` into the command exactly as received. The [HTTP examples](fixtures/http.json) show complete POST bodies, selected response fields and abbreviated revisions.
 
 | `action` | `room` | `value` and effect |
 | --- | --- | --- |
@@ -22,7 +22,23 @@ Use the [HTTP exchange](fixtures/http.json) as a worked example. It shows select
 | `stop` | Required | Omit value. Disconnects this Room only. |
 | `home-assistant` | From topic | Send `topic` and `payload` strings as described below. |
 
-A 200 response can mean `applied`, `observed` in shadow mode or `blocked` without an online Agent holding control. Check `snapshot[room]` for the resulting level, mute and Source. Each write is `[room, field, resultingValue]`. An empty list can also mean the requested value was already in effect.
+Check `snapshot[room]` for the resulting level, mute and Source. Each write is `[room, field, resultingValue]`. If no online Agent holds control, a live Room command returns `blocked`.
+
+### When a Room command produces no writes
+
+Every HTTP 200 response to a Room command above returns a new Site revision, even when `writes` is empty. **Use the returned revision for the next command in that Site**, including commands for a different Room. Treat revisions as opaque strings.
+
+The three `noWrites` examples in [the HTTP fixture](fixtures/http.json) each request Kitchen level 40. Check `outcome` and `snapshot.kitchen.level` to see what happened.
+
+| Starting conditions | Outcome | Confirmed level |
+| --- | --- | --- |
+| Kitchen is already at 40 after the capped request. | `applied` | 40 |
+| Kitchen is at 35 and shadow mode is on. | `observed` | 35 |
+| Kitchen is at 35 and the Agent is offline. | `blocked` | 35 |
+
+In the first example, the command uses `r2` and returns `r3`. Repeating the same POST with `r2` immediately returns HTTP 409 and the current revision `r3`.
+
+### Handling errors
 
 A stale revision returns 409 with `outcome: "stale"`, current Site state and no writes. Review that state before sending another command. After a timeout or 503, read the Site again to determine whether the change took effect. Access failures return 401 or 403. Invalid commands return 400, oversized bodies 413 and unsupported content types 415.
 
